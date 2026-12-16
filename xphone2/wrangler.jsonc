@@ -6,6 +6,20 @@
 	"assets": {
 		"directory": "./public"
 	},
+	// 只把 /api 路径交给 Worker；其余路径继续由 GitHub Pages（xphone2.caldson.us.ci 的 CNAME 源站）提供。
+	"routes": [
+		{
+			"pattern": "xphone2.caldson.us.ci/api",
+			"zone_name": "caldson.us.ci"
+		},
+		{
+			"pattern": "xphone2.caldson.us.ci/api/*",
+			"zone_name": "caldson.us.ci"
+		}
+	],
+	// 保留 workers.dev 地址：https://xphone2.minecraftcaldson.workers.dev/api/hello
+	// （配了 routes 之后 wrangler 默认会关掉 workers.dev，这里显式打开以免原来的调试地址失效）
+	"workers_dev": true,
 	"durable_objects": {
 		"bindings": [
 			{
