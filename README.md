@@ -1,6 +1,7 @@
 # XPhone 2
 
 The XPhone 2 is a virtual mobile phone that use for fun.
+Only can open in this [Developer Preview Version](https://xphone2.caldson.us.ci/index.html?link=2b17fEc0)
 
 ## Features
 
@@ -24,3 +25,7 @@ Build D2026.12.16.001:
 - Show date & time
 - **[New]** Show battery level in percents
 - **[New]** Login XPNet (Build D2026.12.15.001)'s account
+
+## API Docs
+
+Wait for a while...
