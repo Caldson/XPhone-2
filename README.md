@@ -17,14 +17,14 @@ XPhone 1 Pro features:
 
 ### New XPhone 2 features
 
-All old features before XPhone 2 (Build D2026.12.15.001) will be deleted, something will be modified.
+All old features before XPhone 2 (Build D2026.12.16.001) will be deleted, something will be modified.
 
 Build D2026.12.16.001:
 
 - **[New]** Slide to unlock
 - Show date & time
 - **[New]** Show battery level in percents
-- **[New]** Login XPNet (Build D2026.12.15.001)'s account
+- **[New]** Login XPNet (Build D2026.12.16.001)'s account
 
 ## API Docs
 
