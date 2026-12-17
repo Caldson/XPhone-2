@@ -59,6 +59,15 @@ export default {
 		if (path === "/api/xpnet2/me") {
 			return this.xpnet2HandleMe(request);
 		}
+		if (path === "/api/xphone2/buylink/add") {
+			return this.xphone2HandleBuyLinkAdd(request);
+		}
+		if (path === "/api/xphone2/buylink/check") {
+			return this.xphone2HandleBuyLinkCheck(request);
+		}
+		if (path === "/api/xphone2/buylink/delete") {
+			return this.xphone2HandleBuyLinkDelete(request);
+		}
 
 		// 兜底：避免 "The script will never generate a response"
 		return json({ ok: false, error: "Not found" }, 404, request);
@@ -149,5 +158,32 @@ export default {
 	},
 	async tokenExpires(token) {
 		return this.state.storage.get(`token:${token}`).expireAt < Date.now();
+	},
+	async xphone2HandleBuyLinkAdd(request) {
+		const adminName = url.searchParams.get("adminName");
+		const adminPassword = url.searchParams.get("adminPassword");
+		const link = url.searchParams.get("link");
+		if (!link) {return json({ ok: false, error: "Missing link" }, 400, request);}
+		if (!adminName || !adminPassword) {return json({ ok: false, error: "Missing adminName or adminPassword" }, 400, request);}
+		if (adminName !== "admin" || adminPassword !== "100%Security") {return json({ ok: false, error: "Invalid adminName or adminPassword" }, 400, request);}
+		this.state.storage.put(`xphone2link:${link}`, {createAt: Date.now()});
+		return json({ ok: true }, 200, request)
+	},
+	async xphone2HandleBuyLinkCheck(request) {
+		const link = url.searchParams.get("link");
+		if (!link) {return json({ ok: false, error: "Missing link" }, 400, request);}
+		if (!this.state.storage.get(`xphone2link:${link}`)) {return json({ ok: true, valid: false }, 200, request);}
+		return json({ ok: true, valid:true, createAt: this.state.storage.get(`xphone2link:${link}`).createAt }, 200, request)
+	},
+	async xphone2HandleBuyLinkDelete(request) {
+		const adminName = url.searchParams.get("adminName");
+		const adminPassword = url.searchParams.get("adminPassword");
+		const link = url.searchParams.get("link");
+		if (!link) {return json({ ok: false, error: "Missing link" }, 400, request);}
+		if (!adminName || !adminPassword) {return json({ ok: false, error: "Missing adminName or adminPassword" }, 400, request);}
+		if (adminName !== "admin" || adminPassword !== "100%Security") {return json({ ok: false, error: "Invalid adminName or adminPassword" }, 400, request);}
+		if (!this.state.storage.get(`xphone2link:${link}`)) {return json({ ok: false, error: "Invalid link" }, 404, request);};
+		this.state.storage.delete(`xphone2link:${link}`);
+		return json({ ok: true }, 200, request)
 	}
 };
