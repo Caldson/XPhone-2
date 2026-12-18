@@ -28,6 +28,12 @@
 			}
 		]
 	},
+	"kv_namespaces": [
+		{
+			"binding": "xphone2kv",
+			"id": "ef2d56c9f5b64539998352f798f9a71d"
+		}
+	],
 	"migrations": [
 		{
 			"new_sqlite_classes": [

@@ -43,6 +43,71 @@ export default {
 		if (path === "/api/ping") {
 			return json({ ok: true, message: "Pong!" }, 200, request);
 		}
+		// KV and DurableObject API (Must not use this out the website.)
+		if (path === "/api/do/put") { 
+			const key = url.searchParams.get("key");
+			if (!key) {
+				return json({ ok: false, error: "Missing key" }, 400, request);
+			}
+			const value = url.searchParams.get("value");
+			if (!value) {
+				return json({ ok: false, error: "Missing value" }, 400, request);
+			}
+			this.state.storage.set(key, value);
+		}
+		if (path === "/api/do/get") {
+			const key = url.searchParams.get("key");
+			if (!key) {
+				return json({ ok: false, error: "Missing key" }, 400, request);
+			}
+			const value = this.state.storage.get(key);
+			if (value === undefined) {
+				return json({ ok: false, error: "Key not found" }, 404, request);
+			}
+		}
+		if (path === "/api/do/delete") {
+			const key = url.searchParams.get("key");
+			if (!key) {
+				return json({ ok: false, error: "Missing key" }, 400, request);
+			}
+			this.state.storage.delete(key);
+		}
+		if (path === "/api/do/list") {
+			const data = this.state.storage.list();
+			return json({ ok: true, data }, 200, request);
+		}
+		if (path === "/api/kv/put") {
+			const key = url.searchParams.get("key");
+			if (!key) {
+				return json({ ok: false, error: "Missing key" }, 400, request);
+			}
+			const value = url.searchParams.get("value");
+			if (!value) {
+				return json({ ok: false, error: "Missing value" }, 400, request);
+			}
+			this.env.xphone2kv.put(key, value);
+		}
+		if (path === "/api/kv/get") {
+			const key = url.searchParams.get("key");
+			if (!key) {
+				return json({ ok: false, error: "Missing key" }, 400, request);
+			}
+			const value = await this.env.xphone2kv.get(key);
+			if (value === null) {
+				return json({ ok: false, error: "Key not found" }, 404, request);
+			}
+		}
+		if (path === "/api/kv/delete") {
+			const key = url.searchParams.get("key");
+			if (!key) {
+				return json({ ok: false, error: "Missing key" }, 400, request);
+			}
+			await this.env.xphone2kv.delete(key);
+		}
+		if (path === "/api/kv/list") {
+			const data = await this.env.xphone2kv.list();
+			return json({ ok: true, data }, 200, request);
+		}
 		// XPNet2 API
 		if (path === "/api/xpnet2/login") {
 			return this.xpnet2HandleLogin(request);
@@ -59,13 +124,14 @@ export default {
 		if (path === "/api/xpnet2/me") {
 			return this.xpnet2HandleMe(request);
 		}
-		if (path === "/api/xphone2/buylink/add") {
+		// XPhone2 API
+		if (path === "/api/xphone2/buylink/add") { // Must not use this in production.
 			return this.xphone2HandleBuyLinkAdd(request);
 		}
-		if (path === "/api/xphone2/buylink/check") {
+		if (path === "/api/xphone2/buylink/check") { // Must not use this in production.
 			return this.xphone2HandleBuyLinkCheck(request);
 		}
-		if (path === "/api/xphone2/buylink/delete") {
+		if (path === "/api/xphone2/buylink/delete") { // Must not use this in production.
 			return this.xphone2HandleBuyLinkDelete(request);
 		}
 
@@ -160,6 +226,7 @@ export default {
 		return this.state.storage.get(`token:${token}`).expireAt < Date.now();
 	},
 	async xphone2HandleBuyLinkAdd(request) {
+		// Must not use this in production.
 		const adminName = url.searchParams.get("adminName");
 		const adminPassword = url.searchParams.get("adminPassword");
 		const link = url.searchParams.get("link");
@@ -170,12 +237,14 @@ export default {
 		return json({ ok: true }, 200, request)
 	},
 	async xphone2HandleBuyLinkCheck(request) {
+		// Must not use this in production.
 		const link = url.searchParams.get("link");
 		if (!link) {return json({ ok: false, error: "Missing link" }, 400, request);}
 		if (!this.state.storage.get(`xphone2link:${link}`)) {return json({ ok: true, valid: false }, 200, request);}
 		return json({ ok: true, valid:true, createAt: this.state.storage.get(`xphone2link:${link}`).createAt }, 200, request)
 	},
 	async xphone2HandleBuyLinkDelete(request) {
+		// Must not use this in production.
 		const adminName = url.searchParams.get("adminName");
 		const adminPassword = url.searchParams.get("adminPassword");
 		const link = url.searchParams.get("link");
