@@ -4,45 +4,43 @@
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>XPhone 2</title>
-	<style>
-		body {
-			font-family: Arial, sans-serif;
-			background-color: #000;
-			margin: 0;
-			padding: 0;
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			text-align: center;
-			height: 100vh;
-		}
-		.container {
-			background-color: #282828;
-			padding: 20px;
-			border-radius: 10px;
-			box-shadow: 0 0 10px rgba(157, 157, 157, 0.1);
-			color: #fff;
-		}
-	</style>
+	<link rel="stylesheet" href="index.css">
 	<script>
-		window.onload = function() {
+		window.onload = async function () {
 			const urllink = new URL(location.href);
 			const searchParams = new URLSearchParams(urllink.search);
-			if (searchParams.get('link') === "2b17fEc0") {
-				alert("XPhone 2 now is in developing stage. Please wait for a while.")
-			} else {
-				i
+			if (searchParams.get('link')) {
+				if (searchParams.get('link') === "GitHub_XPhone2Link") {
+					window.location.href = "giftlink_github.html";
+				} else {
+					try {
+						const res = await fetch(
+							"/api/xphone2/buylink/check?link=" +
+							encodeURIComponent(searchParams.get('link')),
+							{ method: "GET", headers: { "Content-Type": "application/json" } }
+						);
+						const data = await res.json();
+						if (data && data.valid) {
+							window.location.href = "giftlink_xphone2.html";
+						} else {
+							alert("Invalid link");
+						}
+					} catch (e) {
+						alert("Invalid link");
+					}
+				}
 			}
-		}
+		};
 	</script>
 </head>
 <body>
 	<div class="container">
-		<h1>XPhone 2</h1>
-		<p>New storage, new memory.</p>
-		<p>Just use XPhone 2.</p>
-		<br>
-		<p>XPhone 2 will release on CST 2026 Dec. 10th</p>
+		<h1 id="1">XPhone 2</h1>
+		<p id="2">New storage, new memory.</p>
+		<p id="3">Just use XPhone 2.</p>
+		<br id="br">
+		<p id="4">XPhone 2 will release on CST 2027 Jan. 10th</p>
 	</div>
+	<script src="chinacheck.js"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 # XPhone 2
 
 The XPhone 2 is a virtual mobile phone that use for fun.
-Only can open in this [Developer Preview Version](https://xphone2.caldson.us.ci/index.html?link=2b17fEc0)
-XPhone 2 Release on 2026.01.10.
+Only can open in this [Developer Preview Version](https://xphone2.caldson.us.ci/index.html?link=GitHub_XPhone2Link)
+XPhone 2 Release on 2027.01.10.
 
 ## Features
 
