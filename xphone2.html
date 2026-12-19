@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>XPhone 2</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background-color: #000;
+			margin: 0;
+			padding: 0;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			text-align: center;
+			overflow: hidden;
+			height: 100vh;
+		}
+		.features {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			box-sizing: border-box;
+			background-color: #2e2e2e;
+			color: #fff;
+			padding: 5px;
+			z-index: 10;
+		}
+		#xphone2 {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			background-color: #282828;
+			box-shadow: 0 0 10px rgba(157, 157, 157, 0.1);
+			color: #fff;
+			display: block;
+		}
+		button {
+			background-color: #2e2e2e;
+			color: #fff;
+			padding: 5px;
+			cursor: pointer;
+			border: 1px solid #555;
+			border-radius: 4px;
+		}
+		select {
+			background-color: #2e2e2e;
+			color: #fff;
+			padding: 5px;
+			border: 1px solid #555;
+			border-radius: 4px;
+		}
+		select:focus,
+		button:focus {
+			outline: none;
+		}
+		select option:disabled {
+			color: #777;
+		}
+	</style>
+	<script>
+		let portrait = true;
+		let currentSize = "360p";
+		let topBarH = 40;
+		const MARGIN = 20;
+
+		const SIZES = {
+			"360p": { w: 360, h: 640 },
+			"480p": { w: 480, h: 853 },
+		};
+
+		/* ---------- Detect that can open launch XPhone 2 ---------- */
+		function fits(w, h) {
+			const availW = window.innerWidth - MARGIN * 2;
+			const availH = window.innerHeight - topBarH - MARGIN * 2;
+			return (w <= availW && h <= availH) ||
+				(h <= availW && w <= availH);
+		}
+
+		/* ---------- Refresh the options ---------- */
+		function refreshOptions() {
+			const sel = document.getElementById('displaySize');
+			let anyAvailable = false;
+
+			for (const opt of sel.options) {
+				const size = SIZES[opt.value];
+				if (!size) continue;
+
+				const ok = fits(size.w, size.h);
+				opt.disabled = !ok;
+				opt.textContent = ok ? opt.value : opt.value + ' (Too large)';
+				if (ok) anyAvailable = true;
+			}
+
+			if (!anyAvailable) {
+				location.href = 'xphone2_cantopen.html';
+				return false;
+			}
+
+			if (sel.options[sel.selectedIndex].disabled) {
+				const firstOk = [...sel.options].find(o => !o.disabled);
+				if (firstOk) {
+					sel.value = firstOk.value;
+					currentSize = firstOk.value;
+				}
+			}
+			return true;
+		}
+
+		/* ---------- Apply Size ---------- */
+		function applySize() {
+			if (!refreshOptions()) return;
+
+			const el = document.getElementById('xphone2');
+			const { w, h } = SIZES[currentSize];
+			const cw = portrait ? w : h;
+			const ch = portrait ? h : w;
+
+			el.style.width = cw + 'px';
+			el.style.height = ch + 'px';
+
+			const dpr = window.devicePixelRatio || 1;
+			el.width = Math.round(cw * dpr);
+			el.height = Math.round(ch * dpr);
+			const ctx = el.getContext('2d');
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+			ctx.clearRect(0, 0, cw, ch);
+		}
+
+		/* ---------- Switch Event ---------- */
+		function switchlp() {
+			portrait = !portrait;
+			applySize();
+		}
+
+		function switchp() {
+			currentSize = document.getElementById('displaySize').value;
+			applySize();
+		}
+
+		/* ---------- Init ---------- */
+		document.addEventListener('DOMContentLoaded', function () {
+			topBarH = document.querySelector('.features').offsetHeight;
+			applySize();
+		});
+
+		let resizeTimer;
+		window.addEventListener('resize', function () {
+			clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(applySize, 150);
+		});
+	</script>
+</head>
+<body>
+	<canvas id="xphone2"></canvas>
+	<div class="features">
+		<button id="switchlp" onclick="switchlp()">Switch landscape/portrait</button>
+		<select id="displaySize" onchange="switchp()">
+			<option value="360p" selected>360p</option>
+			<option value="480p">480p</option>
+		</select>
+	</div>
+</body>
+</html>
